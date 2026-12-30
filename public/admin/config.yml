@@ -1,7 +1,9 @@
 ﻿backend:
-name: git-gateway
-branch: main
-
+backend:
+  name: github
+  repo: Readers23/Readers-Website
+  branch: main
+  
 media_folder: "public/images/uploads"
 public_folder: "/images/uploads"
 
