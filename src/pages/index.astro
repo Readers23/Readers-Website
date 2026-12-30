@@ -1,0 +1,419 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const highlights = [
+  { label: 'Reading Target', value: '300 Hours', note: 'Structured campus reading challenge' },
+  { label: 'Signature Gathering', value: 'Book Feast', note: 'Shared tables, books, and conversation' },
+  { label: 'Domain', value: 'readers.orgs.bd', note: 'Reading Circle, Bangladesh' },
+];
+
+const committee = [
+  { role: 'President', name: 'To be updated in CMS' },
+  { role: 'General Secretary', name: 'To be updated in CMS' },
+  { role: 'Organizing Secretary', name: 'To be updated in CMS' },
+  { role: 'Editorial & Publications Lead', name: 'To be updated in CMS' },
+];
+
+const reviews = [
+  {
+    title: 'Featured Essay & Review Slot',
+    book: 'Add book title in Decap CMS',
+    excerpt: 'Committee members can publish member reflections, critical essays, and reading notes without touching code.',
+  },
+  {
+    title: 'Campus Reading Notes',
+    book: 'Add book title in Decap CMS',
+    excerpt: 'Curated takeaways from weekly circles and Bengali/English literary discussions.',
+  },
+];
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Reading Circle Reading Club</p>
+        <h1>Turn The Page, <em>Transform Your Life.</em></h1>
+        <p class="lead">
+          Readers is a literary community at Reading Circle cultivating deep reading, thoughtful dialogue,
+          and lifelong curiosity.
+        </p>
+        <div class="actions">
+          <a href="#membership" class="btn btn-gold">Apply for Membership</a>
+          <a href="#challenge" class="btn btn-ghost">Explore 300 Hours</a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="Club highlights">
+        {highlights.map((item) => (
+          <div class="stat">
+            <span class="stat-label">{item.label}</span>
+            <strong class="stat-value">{item.value}</strong>
+            <span class="stat-note">{item.note}</span>
+          </div>
+        ))}
+      </aside>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="container two-col">
+      <div>
+        <p class="eyebrow">01 • About Readers</p>
+        <h2>A quiet sanctuary for serious readers on campus.</h2>
+      </div>
+      <p>
+        Built by and for students at Reading Circle, Readers brings together readers across departments to
+        share books, host discussions, and build a lasting literary archive managed through Decap CMS.
+      </p>
+    </div>
+  </section>
+
+  <section id="history" class="section section-alt">
+    <div class="container two-col">
+      <div>
+        <p class="eyebrow">02 • History &amp; Mission</p>
+        <h2>Rooted in patience, critical thought, and generosity.</h2>
+      </div>
+      <p>
+        Our mission is to make reading a shared cultural habit—pairing classic and contemporary works with
+        accessible campus programming, student publications, and open mentorship.
+      </p>
+    </div>
+  </section>
+
+  <section id="committee" class="section">
+    <div class="container">
+      <p class="eyebrow">03 • Executive Committee</p>
+      <h2>Leadership &amp; Stewardship</h2>
+      <div class="cards-4">
+        {committee.map((member) => (
+          <article class="card">
+            <h3>{member.role}</h3>
+            <p class="muted">{member.name}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="events" class="section section-alt">
+    <div class="container">
+      <p class="eyebrow">04 • Events &amp; Activities</p>
+      <h2>Reading Circles, Talks &amp; Campus Gatherings</h2>
+      <div class="cards-3">
+        <article id="challenge" class="card card-accent">
+          <h3>300 Hours Reading Challenge</h3>
+          <p>Track sustained reading hours across the semester with milestones, check-ins, and peer accountability.</p>
+        </article>
+        <article id="book-feast" class="card card-accent">
+          <h3>Book Feast</h3>
+          <p>Our signature celebratory exchange where members bring favorite titles, swap stories, and dine together.</p>
+        </article>
+        <article class="card">
+          <h3>Workshops &amp; Study Sessions</h3>
+          <p>Close-reading sessions, essay clinics, and seasonal announcements published directly from the admin panel.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications" class="section">
+    <div class="container">
+      <p class="eyebrow">05 • Publications &amp; Book Reviews</p>
+      <h2>Essays &amp; Member Reviews</h2>
+      <div class="cards-2">
+        {reviews.map((item) => (
+          <article class="card">
+            <p class="card-kicker">{item.book}</p>
+            <h3>{item.title}</h3>
+            <p class="muted">{item.excerpt}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="section section-alt">
+    <div class="container">
+      <p class="eyebrow">06 • Gallery</p>
+      <h2>Moments from the Archive</h2>
+      <div class="gallery-grid">
+        <div class="photo-slot">Reading Circle Archive</div>
+        <div class="photo-slot">Book Feast Tables</div>
+        <div class="photo-slot">Campus Library Notes</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="membership" class="section membership-band">
+    <div class="container two-col">
+      <div>
+        <p class="eyebrow">07 • Membership Application</p>
+        <h2>Join Readers at Reading Circle</h2>
+        <p class="light-muted">
+          Open to students eager to read consistently, contribute reviews, and take part in club initiatives.
+        </p>
+      </div>
+      <form class="apply-form" onsubmit="event.preventDefault(); alert('Application preview recorded. Connect your form handler before launch.');">
+        <label>
+          Full Name
+          <input type="text" name="name" required placeholder="Your full name" />
+        </label>
+        <label>
+          Department &amp; Session
+          <input type="text" name="department" required placeholder="e.g., English, 2023–24" />
+        </label>
+        <label>
+          Email or Phone
+          <input type="text" name="contact" required placeholder="you@example.com" />
+        </label>
+        <button type="submit" class="btn btn-gold">Submit Application</button>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background: linear-gradient(160deg, var(--forest) 0%, var(--forest-deep) 100%);
+    color: var(--ivory);
+    padding: 5rem 0 4.5rem;
+    border-bottom: 1px solid rgba(184, 150, 78, 0.3);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.9fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.76rem;
+    color: var(--gold);
+    margin: 0 0 0.75rem;
+    font-weight: 600;
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    line-height: 1.05;
+    margin: 0 0 1.1rem;
+  }
+
+  h1 em {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  h2 {
+    font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+    line-height: 1.12;
+    margin: 0 0 1rem;
+  }
+
+  h3 {
+    font-size: 1.45rem;
+    margin: 0 0 0.45rem;
+  }
+
+  .lead {
+    font-size: 1.08rem;
+    color: rgba(247, 244, 236, 0.86);
+    max-width: 56ch;
+    margin: 0 0 1.8rem;
+  }
+
+  .actions {
+    display: flex;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.8rem 1.45rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--forest-deep);
+  }
+
+  .btn-ghost {
+    border-color: rgba(247, 244, 236, 0.35);
+    color: var(--ivory);
+  }
+
+  .hero-panel {
+    background: rgba(247, 244, 236, 0.06);
+    border: 1px solid rgba(184, 150, 78, 0.35);
+    border-radius: 14px;
+    padding: 1.5rem;
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(247, 244, 236, 0.14);
+  }
+
+  .stat:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold-light);
+  }
+
+  .stat-value {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.85rem;
+    line-height: 1.2;
+  }
+
+  .stat-note {
+    font-size: 0.88rem;
+    color: rgba(247, 244, 236, 0.76);
+  }
+
+  .section {
+    padding: 4.5rem 0;
+  }
+
+  .section-alt {
+    background: var(--ivory-card);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 2.2rem;
+    align-items: start;
+  }
+
+  .cards-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.15rem;
+    margin-top: 1.5rem;
+  }
+
+  .cards-3,
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .cards-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .card {
+    background: #fbf9f4;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+
+  .card-accent {
+    border-top: 3px solid var(--gold);
+  }
+
+  .card-kicker {
+    margin: 0 0 0.35rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .muted {
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .photo-slot {
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    border: 1px dashed rgba(20, 54, 40, 0.35);
+    background: rgba(20, 54, 40, 0.05);
+    display: grid;
+    place-items: center;
+    color: var(--forest);
+    font-weight: 500;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .membership-band {
+    background: var(--forest);
+    color: var(--ivory);
+  }
+
+  .membership-band .eyebrow {
+    color: var(--gold-light);
+  }
+
+  .light-muted {
+    color: rgba(247, 244, 236, 0.82);
+  }
+
+  .apply-form {
+    background: rgba(247, 244, 236, 0.07);
+    border: 1px solid rgba(184, 150, 78, 0.35);
+    border-radius: 14px;
+    padding: 1.6rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .apply-form label {
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+  }
+
+  .apply-form input {
+    padding: 0.7rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid rgba(247, 244, 236, 0.25);
+    background: var(--forest-deep);
+    color: var(--ivory);
+    font: inherit;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid,
+    .two-col,
+    .cards-4,
+    .cards-3,
+    .cards-2,
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

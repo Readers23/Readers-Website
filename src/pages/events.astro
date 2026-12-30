@@ -1,0 +1,111 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Events & Programs — Readers, Reading Circle"
+  description="Events, the 300 Hours Reading Challenge, and Book Feast at Reading Circle."
+>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Events &amp; Activities</p>
+      <h1>Reading Circles, Challenges &amp; <em>Book Feast</em></h1>
+      <p class="lead">
+        Structured campus programs designed to turn occasional reading into a lifelong habit.
+      </p>
+    </div>
+  </section>
+
+  <section class="program-section">
+    <div class="container stack">
+      <article id="challenge" class="program-card">
+        <p class="tag">Signature Challenge</p>
+        <h2>300 Hours Reading Challenge</h2>
+        <p>
+          Members commit to 300 hours of focused reading across the cycle, logging books, reflections, and
+          milestone check-ins.
+        </p>
+      </article>
+
+      <article id="book-feast" class="program-card">
+        <p class="tag">Annual Gathering</p>
+        <h2>Book Feast</h2>
+        <p>
+          A celebration of stories and community where readers exchange recommendations, read excerpts aloud,
+          and gather around shared tables.
+        </p>
+      </article>
+
+      <article id="workshops" class="program-card">
+        <p class="tag">Campus Sessions</p>
+        <h2>Discussions, Workshops &amp; Announcements</h2>
+        <p>
+          Weekly circles, essay clinics, and seasonal notices—ready to be populated from Decap CMS in Phase 6.
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    background: var(--forest);
+    color: var(--ivory);
+    padding: 3.75rem 0 3.25rem;
+    border-bottom: 1px solid rgba(184, 150, 78, 0.3);
+  }
+
+  .eyebrow,
+  .tag {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.76rem;
+    color: var(--gold);
+    font-weight: 600;
+    margin: 0 0 0.5rem;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+    margin: 0 0 0.75rem;
+    line-height: 1.08;
+  }
+
+  h1 em {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  .lead {
+    color: rgba(247, 244, 236, 0.85);
+    max-width: 58ch;
+    margin: 0;
+  }
+
+  .program-section {
+    padding: 3.5rem 0 4.5rem;
+  }
+
+  .stack {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .program-card {
+    background: #fbf9f4;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 12px;
+    padding: 1.6rem;
+  }
+
+  .program-card h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.85rem;
+  }
+
+  .program-card p:last-child {
+    margin: 0;
+    color: var(--muted);
+  }
+</style>
