@@ -1,4 +1,4 @@
-﻿---
+---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const highlights = [
@@ -172,6 +172,110 @@ const reviews = [
     </div>
   </section>
 </BaseLayout>
+
+<script is:inline>
+  const EVENTS_CSV_URL =
+    'https://docs.google.com/spreadsheets/d/e/2PACX-1vTQS-KTKK3LZEmHFzTnant37rZdw_FQ_ndY0L0uNtLf02VtfHoxdciBFiRL5ieyzrQ_AinIaZr9jZdG/pub?gid=0&single=true&output=csv';
+
+  function parseCsv(text) {
+    const rows = [];
+    let row = [];
+    let cell = '';
+    let inQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const char = text[i];
+      const next = text[i + 1];
+
+      if (char === '"') {
+        if (inQuotes && next === '"') {
+          cell += '"';
+          i++;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (char === ',' && !inQuotes) {
+        row.push(cell.trim());
+        cell = '';
+      } else if ((char === '\n' || char === '\r') && !inQuotes) {
+        if (char === '\r' && next === '\n') i++;
+        row.push(cell.trim());
+        if (row.some((v) => v !== '')) rows.push(row);
+        row = [];
+        cell = '';
+      } else {
+        cell += char;
+      }
+    }
+
+    if (cell.length > 0 || row.length > 0) {
+      row.push(cell.trim());
+      if (row.some((v) => v !== '')) rows.push(row);
+    }
+
+    return rows;
+  }
+
+  async function loadSheetEvents() {
+    const grid = document.querySelector('#events .cards-3');
+    if (!grid) {
+      console.warn('Events container "#events .cards-3" not found.');
+      return;
+    }
+
+    try {
+      const res = await fetch(`${EVENTS_CSV_URL}&t=${Date.now()}`, {
+        cache: 'no-store',
+      });
+      if (!res.ok) {
+        console.error('Failed to fetch CSV:', res.status);
+        return;
+      }
+
+      const csv = await res.text();
+      const rows = parseCsv(csv);
+      if (rows.length < 2) return;
+
+      const items = rows.slice(1);
+      grid.innerHTML = '';
+
+      for (const [title, date, summary] of items) {
+        if (!title && !date && !summary) continue;
+
+        const card = document.createElement('article');
+        card.className = 'card card-accent';
+
+        if (date) {
+          const kicker = document.createElement('p');
+          kicker.className = 'card-kicker';
+          kicker.textContent = date;
+          card.appendChild(kicker);
+        }
+
+        const heading = document.createElement('h3');
+        heading.textContent = title || 'Untitled Event';
+        card.appendChild(heading);
+
+        if (summary) {
+          const body = document.createElement('p');
+          body.className = 'muted';
+          body.textContent = summary;
+          card.appendChild(body);
+        }
+
+        grid.appendChild(card);
+      }
+    } catch (err) {
+      console.error('Could not load Events from Google Sheets:', err);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadSheetEvents);
+  } else {
+    loadSheetEvents();
+  }
+</script>
 
 <style>
   .hero {
